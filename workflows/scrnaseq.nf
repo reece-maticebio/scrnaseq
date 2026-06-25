@@ -72,7 +72,7 @@ workflow SCRNASEQ {
 
     //star params
     star_index = params.star_index ? file(params.star_index, checkIfExists: true) : null
-    ch_star_index = star_index ? [[id: star_index.baseName], star_index] : []
+    ch_star_index = star_index ? Channel.value([[id: star_index.baseName], star_index]) : []
     star_feature = params.star_feature
 
     //cellranger params
